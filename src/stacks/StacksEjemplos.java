@@ -1,15 +1,15 @@
 
-package lineales;
+package stacks;
 
 import java.util.Stack;
 import models.Person;
 
-public class StackEjemplos {
+public class StacksEjemplos {
 
     private int[] stack = new int[10];
     private int size = 0;
 
-    public StackEjemplos() {
+    public StacksEjemplos() {
         runStackEjemplo1();
         runEjemplo2();
         runEjemplo3();
@@ -92,7 +92,8 @@ public class StackEjemplos {
 
         String c = "(()[])";
 
-        System.out.println(c + " -> " + (validar(c) ? "TRUE" : "FALSE"));
+        System.out.println(c + " -> " +
+                (validar(c) ? "TRUE" : "FALSE"));
     }
 
     private boolean validar(String c) {
@@ -129,9 +130,5 @@ public class StackEjemplos {
         }
 
         return s.isEmpty();
-    }
-
-    public static void main(String[] args) {
-        new StackEjemplos();
     }
 }
