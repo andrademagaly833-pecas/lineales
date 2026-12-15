@@ -31,6 +31,3 @@ En este proyecto se encuentran ejemplos, demostraciones y ejercicios sobre el te
 - Ejercicio 3.08: Diagnóstico de delimitadores.
 - Ejercicio 3.09: Pila con consulta del mínimo.
 
-## Ejecución
-
-Para ejecutar el proyecto se debe abrir y ejecutar el archivo `App.java`, desde donde se llaman los ejemplos, las demostraciones y los ejercicios.
