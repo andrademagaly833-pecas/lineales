@@ -1,18 +1,36 @@
-## Getting Started
+# Proyecto de Pilas en Java
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+**Estudiante:** Samantha Siavichay  
+**Materia:** Estructura de Datos  
+**Tema:** Pilas (Stacks)
 
-## Folder Structure
+## Descripción
 
-The workspace contains two folders by default, where:
+En este proyecto se encuentran ejemplos, demostraciones y ejercicios sobre el tema de pilas en Java. Se utilizan pilas para insertar, retirar y consultar datos.
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+## Estructura del proyecto
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+- `models`: contiene la clase Person.
+- `stacks`: contiene los ejemplos realizados en clase.
+- `stacks.demos`: contiene las tres demostraciones.
+- `stacks.exercises`: contiene los siete ejercicios seleccionados.
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+## Demostraciones
 
-## Dependency Management
+1. Validación de delimitadores.
+2. Inversión de palabras.
+3. Evaluación de expresiones posfijas.
 
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+## Ejercicios realizados
+
+- Ejercicio 3.01: Registro de números.
+- Ejercicio 3.02: Inversión de caracteres.
+- Ejercicio 3.05: Conversión decimal a binario.
+- Ejercicio 3.06: Copia independiente de una pila.
+- Ejercicio 3.07: Eliminación de un valor.
+- Ejercicio 3.08: Diagnóstico de delimitadores.
+- Ejercicio 3.09: Pila con consulta del mínimo.
+
+## Ejecución
+
+Para ejecutar el proyecto se debe abrir y ejecutar el archivo `App.java`, desde donde se llaman los ejemplos, las demostraciones y los ejercicios.
