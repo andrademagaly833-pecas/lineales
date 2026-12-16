@@ -6,50 +6,73 @@ import java.util.Deque;
 public class StackDemo3 {
 
     public void run() {
-        System.out.println("\nDemostracion 3: Evaluar expresiones");
+        probar("8 3 - 2 *");
+        probar("7 2 /");
+        probar("-4 2 *");
+        probar("4 0 /");
+        probar("2 3");
+    }
 
-        System.out.println(evaluar("8 3 - 2 *"));
-        System.out.println(evaluar("7 2 /"));
-        System.out.println(evaluar("5 4 +"));
+    private void probar(String expresion) {
+        try {
+            System.out.println(expresion + " = " + evaluar(expresion));
+        } catch (Exception e) {
+            System.out.println(expresion + " = Error: " + e.getMessage());
+        }
     }
 
     private int evaluar(String expresion) {
-        Deque<Integer> numeros = new ArrayDeque<>();
 
-        String[] partes = expresion.split(" ");
+        if (expresion.isBlank()) {
+            throw new IllegalArgumentException("Expresion vacia");
+        }
 
-        for (String dato : partes) {
+        Deque<Integer> pila = new ArrayDeque<>();
 
-            if (dato.equals("+") || dato.equals("-")
-                    || dato.equals("*") || dato.equals("/")) {
+        String[] partes = expresion.trim().split("\\s+");
 
-                int segundo = numeros.pop();
-                int primero = numeros.pop();
-                int resultado = 0;
+        for (String parte : partes) {
 
-                if (dato.equals("+")) {
-                    resultado = primero + segundo;
-                }
+            if (!parte.equals("+") && !parte.equals("-")
+                    && !parte.equals("*") && !parte.equals("/")) {
 
-                if (dato.equals("-")) {
-                    resultado = primero - segundo;
-                }
-
-                if (dato.equals("*")) {
-                    resultado = primero * segundo;
-                }
-
-                if (dato.equals("/")) {
-                    resultado = primero / segundo;
-                }
-
-                numeros.push(resultado);
+                pila.push(Integer.parseInt(parte));
 
             } else {
-                numeros.push(Integer.parseInt(dato));
+
+                if (pila.size() < 2) {
+                    throw new IllegalArgumentException("Faltan numeros");
+                }
+
+                int segundo = pila.pop();
+                int primero = pila.pop();
+                int resultado;
+
+                switch (parte) {
+                    case "+":
+                        resultado = primero + segundo;
+                        break;
+                    case "-":
+                        resultado = primero - segundo;
+                        break;
+                    case "*":
+                        resultado = primero * segundo;
+                        break;
+                    default:
+                        if (segundo == 0) {
+                            throw new IllegalArgumentException("Division por cero");
+                        }
+                        resultado = primero / segundo;
+                }
+
+                pila.push(resultado);
             }
         }
 
-        return numeros.pop();
+        if (pila.size() != 1) {
+            throw new IllegalArgumentException("Sobran numeros");
+        }
+
+        return pila.pop();
     }
 }

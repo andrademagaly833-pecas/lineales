@@ -6,24 +6,23 @@ import java.util.Deque;
 public class StackEjercicio2 {
 
     public void run() {
-        System.out.println("\nEjercicio 3.02: Invertir caracteres");
-
-        System.out.println(invertir("Java"));
-        System.out.println(invertir("a b"));
-        System.out.println(invertir("Hola"));
+        System.out.println(reverse("Java"));
+        System.out.println(reverse("a b"));
+        System.out.println(reverse(""));
+        System.out.println(reverse("Hola Mundo"));
     }
 
-    private String invertir(String texto) {
-        Deque<Character> letras = new ArrayDeque<>();
+    private String reverse(String texto) {
+        Deque<Character> pila = new ArrayDeque<>();
 
-        for (int i = 0; i < texto.length(); i++) {
-            letras.push(texto.charAt(i));
+        for (char letra : texto.toCharArray()) {
+            pila.push(letra);
         }
 
         String resultado = "";
 
-        while (!letras.isEmpty()) {
-            resultado += letras.pop();
+        while (!pila.isEmpty()) {
+            resultado += pila.pop();
         }
 
         return resultado;

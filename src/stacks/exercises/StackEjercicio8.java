@@ -6,49 +6,41 @@ import java.util.Deque;
 public class StackEjercicio8 {
 
     public void run() {
-        System.out.println("\nEjercicio 3.08: Diagnostico");
-
-        System.out.println("([)] -> " + diagnosticar("([)]"));
-        System.out.println("a) -> " + diagnosticar("a)"));
-        System.out.println("a( -> " + diagnosticar("a("));
-        System.out.println("{[]} -> " + diagnosticar("{[]}"));
-
-        // Caso adicional
-        System.out.println("() -> " + diagnosticar("()"));
+        System.out.println("([)] = " + diagnosticar("([)]"));
+        System.out.println("a) = " + diagnosticar("a)"));
+        System.out.println("a( = " + diagnosticar("a("));
+        System.out.println("{[]} = " + diagnosticar("{[]}"));
     }
 
     private int diagnosticar(String texto) {
+
         Deque<Character> pila = new ArrayDeque<>();
         Deque<Integer> posiciones = new ArrayDeque<>();
 
+        String apertura = "([{";
+        String cierre = ")]}";
+
         for (int i = 0; i < texto.length(); i++) {
+
             char letra = texto.charAt(i);
 
-            if (letra == '(' || letra == '[' || letra == '{') {
+            if (apertura.indexOf(letra) >= 0) {
                 pila.push(letra);
                 posiciones.push(i);
-            }
 
-            else if (letra == ')' || letra == ']' || letra == '}') {
+            } else if (cierre.indexOf(letra) >= 0) {
+
+                int tipo = cierre.indexOf(letra);
 
                 if (pila.isEmpty()) {
                     return i;
                 }
 
-                char anterior = pila.pop();
+                if (pila.pop() != apertura.charAt(tipo)) {
+                    return i;
+                }
+
                 posiciones.pop();
-
-                if (letra == ')' && anterior != '(') {
-                    return i;
-                }
-
-                if (letra == ']' && anterior != '[') {
-                    return i;
-                }
-
-                if (letra == '}' && anterior != '{') {
-                    return i;
-                }
             }
         }
 

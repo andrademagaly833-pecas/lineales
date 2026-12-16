@@ -6,49 +6,37 @@ import java.util.Deque;
 public class StackDemo1 {
 
     public void run() {
-        System.out.println("\nDemostracion 1: Validar delimitadores");
+        String[] pruebas = {"([])", "([)]", "", "(", ")", "a{b[c]}"};
 
-        String texto = "([])";
-        System.out.println(texto + " -> " + validar(texto));
-
-        texto = "([)]";
-        System.out.println(texto + " -> " + validar(texto));
-
-        texto = "a{b[c]}";
-        System.out.println(texto + " -> " + validar(texto));
+        for (String texto : pruebas) {
+            System.out.println(texto + " = " + validar(texto));
+        }
     }
 
     private boolean validar(String texto) {
-        Deque<Character> datos = new ArrayDeque<>();
+        Deque<Character> pila = new ArrayDeque<>();
+
+        String apertura = "([{";
+        String cierre = ")]}";
 
         for (char letra : texto.toCharArray()) {
 
-            if (letra == '(' || letra == '[' || letra == '{') {
-                datos.push(letra);
-            }
+            if (apertura.indexOf(letra) != -1) {
+                pila.push(letra);
+            } else if (cierre.indexOf(letra) != -1) {
 
-            else if (letra == ')' || letra == ']' || letra == '}') {
+                int posicion = cierre.indexOf(letra);
 
-                if (datos.isEmpty()) {
+                if (pila.isEmpty()) {
                     return false;
                 }
 
-                char ultimo = datos.pop();
-
-                if (letra == ')' && ultimo != '(') {
-                    return false;
-                }
-
-                if (letra == ']' && ultimo != '[') {
-                    return false;
-                }
-
-                if (letra == '}' && ultimo != '{') {
+                if (pila.pop() != apertura.charAt(posicion)) {
                     return false;
                 }
             }
         }
 
-        return datos.isEmpty();
+        return pila.isEmpty();
     }
 }

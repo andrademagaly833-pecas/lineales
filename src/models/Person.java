@@ -1,30 +1,36 @@
+
 package models;
 
 public class Person {
-    private int id;
-    private String name;
-    private int age;
 
-    public Person(int id, String name, int age) {
+    private int id;
+    private String nombre;
+    private int edad;
+
+    public Person(int id, String nombre, int edad) {
         this.id = id;
-        this.name = name;
-        this.age = age;
+        this.nombre = nombre;
+        this.edad = edad;
     }
 
     public int getId() {
         return id;
     }
 
-    public String getName() {
-        return name;
+    public String getNombre() {
+        return nombre;
     }
 
-    public int getAge() {
-        return age;
+    public int getEdad() {
+        return edad;
     }
 
     @Override
     public String toString() {
-        return "Person[id=" + id + ", name=" + name + ", age=" + age + "]";
+        return "Person{" +
+                "id=" + id +
+                ", nombre='" + nombre + '\'' +
+                ", edad=" + edad +
+                '}';
     }
 }

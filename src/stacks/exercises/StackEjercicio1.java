@@ -6,35 +6,32 @@ import java.util.Deque;
 public class StackEjercicio1 {
 
     public void run() {
-        System.out.println("\nEjercicio 3.01: Registro de numeros");
-
         Deque<Integer> pila = new ArrayDeque<>();
 
         pila.push(4);
         pila.push(7);
 
-        consultar(pila);
-        retirar(pila);
+        System.out.println("Consulta: " + consultar(pila));
+        System.out.println("Retirado: " + retirar(pila));
+        System.out.println("Tamaño: " + pila.size());
 
-        System.out.println("Tamano final: " + pila.size());
-
-        retirar(pila);
-        consultar(pila);
+        System.out.println(retirar(pila));
+        System.out.println(consultar(pila));
     }
 
-    private void consultar(Deque<Integer> pila) {
+    private String consultar(Deque<Integer> pila) {
         if (pila.isEmpty()) {
-            System.out.println("Pila vacia");
-        } else {
-            System.out.println("Ultimo valor: " + pila.peek());
+            return "Pila vacía";
         }
+
+        return String.valueOf(pila.peek());
     }
 
-    private void retirar(Deque<Integer> pila) {
+    private String retirar(Deque<Integer> pila) {
         if (pila.isEmpty()) {
-            System.out.println("Pila vacia");
-        } else {
-            System.out.println("Retirado: " + pila.pop());
+            return "Pila vacía";
         }
+
+        return String.valueOf(pila.pop());
     }
 }

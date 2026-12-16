@@ -6,37 +6,37 @@ import java.util.Deque;
 public class StackDemo2 {
 
     public void run() {
-        System.out.println("\nDemostracion 2: Invertir palabras");
-
         System.out.println(invertir("Java usa pilas"));
-        System.out.println(invertir("uno dos tres"));
         System.out.println(invertir("Hola mundo"));
+        System.out.println(invertir("Computacion"));
+        System.out.println(invertir(""));
     }
 
-    private String invertir(String frase) {
-        Deque<String> palabras = new ArrayDeque<>();
+    private String invertir(String texto) {
 
-        String limpia = frase.trim();
+        String limpio = texto.strip();
 
-        if (limpia.isEmpty()) {
+        if (limpio.isEmpty()) {
             return "";
         }
 
-        String[] partes = limpia.split("\\s+");
+        Deque<String> pila = new ArrayDeque<>();
 
-        for (String palabra : partes) {
-            palabras.push(palabra);
+        String[] palabras = limpio.split("\\s+");
+
+        for (String palabra : palabras) {
+            pila.push(palabra);
         }
 
         String resultado = "";
 
-        while (!palabras.isEmpty()) {
+        while (!pila.isEmpty()) {
 
             if (!resultado.isEmpty()) {
                 resultado += " ";
             }
 
-            resultado += palabras.pop();
+            resultado += pila.pop();
         }
 
         return resultado;
